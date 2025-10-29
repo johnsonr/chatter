@@ -22,7 +22,6 @@
     </properties>
 
     <dependencies>
-
         <!-- Main Dependencies -->
         <dependency>
             <groupId>com.embabel.agent</groupId>

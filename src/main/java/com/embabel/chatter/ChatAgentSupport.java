@@ -26,10 +26,17 @@ public abstract class ChatAgentSupport {
             Conversation conversation,
             ActionContext context
     ) {
-        var conservationStatus = doRespond(conversation, context);
-        switch (conservationStatus) {
+        return handle(context, conversation,
+                doRespond(conversation, context));
+    }
+
+    protected ConversationStatus handle(
+            ActionContext context,
+            Conversation conversation,
+            ConversationStatus conversationStatus) {
+        switch (conversationStatus) {
             case ConversationOver co -> {
-                return conservationStatus;
+                return conversationStatus;
             }
 
             case ConversationContinues cc -> {
